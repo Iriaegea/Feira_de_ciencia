@@ -1,10 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+final miEsquema= ColorScheme.fromSeed(seedColor: Colors.blue);
 
 
-// poner texto a los botonos al hacer hover en todas las pantallas
-// poner frases alineadas en FichaFeira
-// solucionar lo de milistaactions
+final tema = ThemeData(
+  colorScheme: miEsquema ,
+  appBarTheme: AppBarTheme(
+    backgroundColor: miEsquema.primary,
+    foregroundColor: miEsquema.onPrimary, // pone un color q contraste con el de debajo
+  )
+
+
+);
+
+
+
 void main(List<String> args) {
   runApp(MiAplicacion());
 }
@@ -15,7 +25,7 @@ class MiAplicacion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: "Mi aplicación", home: PaginaPrincipal(), debugShowCheckedModeBanner: false,);
+    return MaterialApp(theme: tema, title: "Mi aplicación", home: PaginaPrincipal(), debugShowCheckedModeBanner: false,);
   }
 }
 
@@ -46,7 +56,7 @@ class MiBotonLeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(tooltip: "Informacion", onPressed: 
+    return IconButton( onPressed: 
     () => Navigator.push<void>(context, MaterialPageRoute(builder: (context) => pagina))
     , icon:  Icon(Icons.info_outline));
   }
@@ -152,7 +162,7 @@ class Contadores extends StatelessWidget {
           textoBoton: "Sumar 1 visita",
           valorInicial: 0,
           ),
-          SizedBox(height: 3,),
+          SizedBox(height: 10,),
           MiContador(
           cantidad: 2,
           colorFondo: Colors.blue,
@@ -161,7 +171,7 @@ class Contadores extends StatelessWidget {
           alto: 110,
           textoBoton: "Sumar 2 visitas",
           valorInicial: 4),
-          SizedBox(height: 3,),
+          SizedBox(height: 10,),
           MiContador(
           cantidad: 5,
           colorFondo: Colors.pinkAccent,
