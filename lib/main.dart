@@ -195,10 +195,10 @@ class MiContador extends StatefulWidget {
   final double ancho;
   final double alto;
   final String textoBoton;
-  final int valorInicial;
+  final int valorInicial ;
  
 
-  const new({super.key, required this.cantidad, required this.colorFondo, required this.colorTexto, required this.ancho, required this.alto, required this.textoBoton, required this.valorInicial});
+  const new({super.key, required this.cantidad, required this.colorFondo, required this.colorTexto, required this.ancho, required this.alto, required this.textoBoton, required this.valorInicial });
 
   @override
   State<MiContador> createState() => _MiContadorState();
@@ -206,7 +206,7 @@ class MiContador extends StatefulWidget {
 
 class _MiContadorState extends State<MiContador> {
   int _contador = 0;
-  // falta poner el valor inicial
+
 
 
   void sumar(){
